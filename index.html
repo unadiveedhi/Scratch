@@ -34,7 +34,7 @@
       background: var(--white); box-shadow: 0 2px 8px rgba(0,0,0,.08);
     }
     .top-bar {
-      background: var(--primary); color: #fff; text-align: center;
+      background: var(--accent); color: #fff; text-align: center;
       font-size: .8rem; padding: 6px 0;
     }
     .nav-wrap {
@@ -62,13 +62,34 @@
     .hero {
       position: relative; min-height: 520px;
       display: flex; align-items: center;
-      background: linear-gradient(135deg, var(--primary) 0%, #244f8a 100%);
+      background: linear-gradient(135deg, rgba(26,60,110,.88), rgba(36,79,138,.85)),
+                  url('https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=1400&q=80') center/cover no-repeat;
       margin-top: 90px; overflow: hidden;
     }
-    .hero::after {
-      content: ''; position: absolute; inset: 0;
-      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.05)" d="M0,96L80,112C160,128,320,160,480,154.7C640,149,800,107,960,101.3C1120,96,1280,128,1360,144L1440,160V320H0Z"/></svg>') no-repeat bottom / cover;
+
+    /* ── Stats Bar ───────────────────────────────────────── */
+    .stats-bar {
+      background: var(--white); border-bottom: 1px solid var(--border);
+      padding: 0;
     }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      max-width: 1140px; margin: 0 auto;
+    }
+    .stat-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 28px 24px;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-icon {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: #eef3fb; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .stat-icon svg { width: 22px; height: 22px; }
+    .stat-number { font-size: 1.35rem; font-weight: 700; color: var(--primary); line-height: 1.2; }
+    .stat-label { font-size: .78rem; color: var(--text-light); line-height: 1.3; }
     .hero-content { position: relative; z-index: 2; max-width: 560px; color: #fff; }
     .hero-content h1 { font-size: 2.6rem; line-height: 1.2; font-weight: 700; margin-bottom: 16px; }
     .hero-content p { font-size: 1.05rem; margin-bottom: 28px; opacity: .9; }
@@ -116,12 +137,10 @@
     }
     .services-img {
       border-radius: 12px; overflow: hidden;
-      background: var(--light-bg); min-height: 300px; display: flex; align-items: center; justify-content: center;
+      min-height: 340px;
     }
-    .services-img .placeholder-img {
-      width: 100%; height: 340px; background: linear-gradient(135deg, #d4e0f0, #a8c4e0);
-      border-radius: 12px; display: flex; align-items: center; justify-content: center;
-      color: var(--primary); font-size: 3rem;
+    .services-img img {
+      width: 100%; height: 380px; object-fit: cover; border-radius: 12px;
     }
 
     /* ── Process ──────────────────────────────────────────── */
@@ -172,7 +191,8 @@
     /* ── Video ────────────────────────────────────────────── */
     .video-section {
       position: relative; min-height: 380px;
-      background: linear-gradient(135deg, #0f2744, #1a3c6e);
+      background: linear-gradient(rgba(15,39,68,.85), rgba(26,60,110,.85)),
+                  url('https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=1400&q=80') center/cover no-repeat;
       display: flex; align-items: center; justify-content: center; text-align: center;
       padding: 60px 20px;
     }
@@ -199,10 +219,10 @@
       display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
     }
     .about-img {
-      width: 100%; height: 340px;
-      background: linear-gradient(135deg, #d4e0f0, #a8c4e0);
-      border-radius: 12px; display: flex; align-items: center; justify-content: center;
-      color: var(--primary); font-size: 3rem;
+      width: 100%; border-radius: 12px; overflow: hidden;
+    }
+    .about-img img {
+      width: 100%; height: 380px; object-fit: cover; border-radius: 12px;
     }
     .about-text h2 { font-size: 1.8rem; color: var(--primary); margin-bottom: 16px; }
     .about-text p { font-size: .93rem; color: var(--text-light); margin-bottom: 14px; line-height: 1.7; }
@@ -303,6 +323,9 @@
     /* ── Responsive ───────────────────────────────────────── */
     @media (max-width: 992px) {
       .hero-content h1 { font-size: 2rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .stat-item:nth-child(1), .stat-item:nth-child(2) { border-bottom: 1px solid var(--border); }
       .services-grid, .about-grid { grid-template-columns: 1fr; }
       .services-img { order: -1; }
       .process-steps { grid-template-columns: repeat(2, 1fr); }
@@ -335,6 +358,9 @@
       .hero-content h1 { font-size: 1.45rem; }
       .hero-buttons { flex-direction: column; }
       .hero-buttons a, .hero-buttons button { width: 100%; text-align: center; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat-item:last-child { border-bottom: none; }
       .process-steps { grid-template-columns: 1fr; }
     }
   </style>
@@ -388,6 +414,48 @@
   </div>
 </section>
 
+<!-- ═══════ STATS BAR ═══════ -->
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a3c6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <div>
+        <div class="stat-number">40K+</div>
+        <div class="stat-label">Immigration exams performed</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a3c6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <div>
+        <div class="stat-number">99%</div>
+        <div class="stat-label">Patient satisfaction rate</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a3c6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div>
+        <div class="stat-number">Same Day</div>
+        <div class="stat-label">Appointments available</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a3c6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div>
+        <div class="stat-number">USCIS</div>
+        <div class="stat-label">Designated civil surgeons</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ═══════ SERVICES ═══════ -->
 <section class="services" id="services">
   <div class="container">
@@ -403,7 +471,7 @@
         </ul>
       </div>
       <div class="services-img">
-        <div class="placeholder-img">&#x1F9D1;&#x200D;&#x2695;&#xFE0F;</div>
+        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=600&q=80" alt="Doctor performing medical examination" loading="lazy">
       </div>
     </div>
   </div>
@@ -499,7 +567,9 @@
 <section class="about" id="about">
   <div class="container">
     <div class="about-grid">
-      <div class="about-img">&#x1F3E5;</div>
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=80" alt="Friendly doctor consulting with patient" loading="lazy">
+      </div>
       <div class="about-text">
         <h2>About PHDi</h2>
         <p>We understand that the immigration process can be stressful. Our mission is to make the medical exam portion as smooth and efficient as possible.</p>
